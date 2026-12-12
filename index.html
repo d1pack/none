@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nom — объявления</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.3 4c2 0 3.4 1.1 4.7 2.7C13.3 5.1 14.7 4 16.7 4c3.4 0 5.7 3.3 4.5 6.7C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7.5z"/></symbol>
+    <!-- category icons -->
+    <symbol id="c-car" viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M5 12h14"/></symbol>
+    <symbol id="c-house" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="c-job" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18M12 11v3"/></symbol>
+    <symbol id="c-tool" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2Z"/></symbol>
+    <symbol id="c-shirt" viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0Z"/></symbol>
+    <symbol id="c-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/></symbol>
+    <symbol id="c-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="c-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="c-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c4 1 13 1 17 0M3.5 14.5c4-1 13-1 17 0M12 3c-3 4-3 14 0 18M12 3c3 4 3 14 0 18"/></symbol>
+    <symbol id="c-paw" viewBox="0 0 24 24"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c-3 0-6 4-6 6.5 0 1.5 1.3 2.5 3 2 1.2-.3 2-.7 3-.7s1.8.4 3 .7c1.7.5 3-.5 3-2C18 16 15 12 12 12Z"/></symbol>
+    <symbol id="c-biz" viewBox="0 0 24 24"><path d="M3 21V9l6 3V9l6 3V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h1"/></symbol>
+    <symbol id="c-kid" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9.5 8h.01M14.5 8h.01M9.5 11.5c1.3 1 3.7 1 5 0"/><path d="M7 21c.8-3 2.7-5 5-5s4.2 2 5 5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== HEADER ===================== -->
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <nav class="topbar__links" aria-label="Служебные ссылки">
+      <a href="#"><svg class="ic"><use href="#i-brief"/></svg>Для бизнеса<svg class="ic ic--sm"><use href="#i-down"/></svg></a>
+      <a href="#">Помощь</a>
+      <a href="#">Безопасность</a>
+      <a href="#">Каталоги<svg class="ic ic--sm"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="topbar__actions">
+      <a href="#" class="icon-link" aria-label="Избранное"><svg class="ic"><use href="#i-heart"/></svg></a>
+      <a href="#" class="topbar__login"><svg class="ic"><use href="#i-lock"/></svg>Вход и регистрация</a>
+      <a href="#" class="topbar__post"><svg class="ic"><use href="#i-plus"/></svg>Разместить объявление</a>
+    </div>
+  </div>
+</header>
+
+<div class="searchbar" id="searchbar">
+  <div class="wrap searchbar__row">
+    <a href="#" class="logo" aria-label="Nom — на главную">nom<span class="logo__dot"></span></a>
+
+    <!-- ===== Кнопка «Все категории» ===== -->
+    <button class="cat-btn" id="catBtn" type="button" aria-expanded="false" aria-controls="megaMenu">
+      <span class="cat-btn__icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" class="cat-btn__svg">
+          <g class="cat-btn__dots">
+            <circle cx="4"  cy="4"  r="1.6"/><circle cx="10" cy="4"  r="1.6"/><circle cx="16" cy="4"  r="1.6"/>
+            <circle cx="4"  cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/>
+            <circle cx="4"  cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/>
+          </g>
+          <g class="cat-btn__x">
+            <line x1="4.5" y1="4.5" x2="15.5" y2="15.5"/>
+            <line x1="15.5" y1="4.5" x2="4.5" y2="15.5"/>
+          </g>
+        </svg>
+      </span>
+      <span class="cat-btn__label">Все категории</span>
+    </button>
+
+    <form class="search" role="search" onsubmit="return false">
+      <label class="search__field">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" placeholder="Поиск по объявлениям" aria-label="Поиск по объявлениям">
+      </label>
+      <button class="search__go" type="submit">Найти</button>
+    </form>
+
+    <button class="region" type="button"><svg class="ic"><use href="#i-send"/></svg><span>Весь Узбекистан</span></button>
+  </div>
+
+  <!-- ===================== MEGA MENU ===================== -->
+  <div class="mega" id="megaMenu" role="dialog" aria-modal="false" aria-label="Все категории" hidden>
+    <div class="mega__panel">
+      <div class="wrap mega__grid">
+        <ul class="mega__list" id="megaList" role="menu"></ul>
+        <div class="mega__content" id="megaContent" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ===================== MAIN ===================== -->
+<main class="wrap main">
+  <section class="hero">
+    <div class="tiles" id="tiles"></div>
+
+    <aside class="side">
+      <h2 class="side__title">Продайте за минуту</h2>
+      <p class="side__sub">Бесплатное размещение для частных лиц по всему Узбекистану</p>
+      <div class="side__grid">
+        <a href="#" class="side__item"><span class="side__ic"><svg class="ic"><use href="#c-car"/></svg></span>Авто</a>
+        <a href="#" class="side__item"><span class="side__ic"><svg class="ic"><use href="#c-house"/></svg></span>Жильё</a>
+        <a href="#" class="side__item"><span class="side__ic"><svg class="ic"><use href="#c-phone"/></svg></span>Техника</a>
+        <a href="#" class="side__item"><span class="side__ic"><svg class="ic"><use href="#c-sofa"/></svg></span>Для дома</a>
+        <a href="#" class="side__item"><span class="side__ic"><svg class="ic"><use href="#c-tool"/></svg></span>Услуги</a>
+        <a href="#" class="side__item"><span class="side__ic"><svg class="ic"><use href="#c-job"/></svg></span>Вакансии</a>
+      </div>
+      <a href="#" class="side__cta"><svg class="ic"><use href="#i-plus"/></svg>Разместить объявление</a>
+    </aside>
+  </section>
+
+  <section class="feed">
+    <div class="feed__head">
+      <div>
+        <h2 class="feed__title">Рекомендации для вас</h2>
+        <p class="feed__sub"><span id="feedCount">0</span> объявлений · весь Узбекистан</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="Сортировка">
+        <button class="seg__btn is-active" role="tab" aria-selected="true" data-sort="new">Свежие</button>
+        <button class="seg__btn" role="tab" aria-selected="false" data-sort="cheap">Дешевле</button>
+        <button class="seg__btn" role="tab" aria-selected="false" data-sort="exp">Дороже</button>
+        <span class="seg__pill" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<!-- mobile bottom nav -->
+<nav class="dock" aria-label="Нижнее меню">
+  <a href="#" class="dock__btn is-active" aria-label="Главная"><svg class="ic"><use href="#i-home"/></svg></a>
+  <a href="#" class="dock__btn" aria-label="Избранное"><svg class="ic"><use href="#i-heart"/></svg></a>
+  <a href="#" class="dock__btn dock__btn--add" aria-label="Разместить"><svg class="ic"><use href="#i-plus"/></svg></a>
+  <a href="#" class="dock__btn" aria-label="Профиль"><svg class="ic"><use href="#i-user"/></svg></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
